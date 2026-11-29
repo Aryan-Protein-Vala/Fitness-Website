@@ -150,8 +150,12 @@
   .motion-on .manual-runway .journal-frame { max-height: 72svh; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.lenis) { scroll-behavior: smooth; }
+html.motion-on:not(.lenis) { scroll-behavior: smooth; }
+
+@media (min-height: 22rem) and (max-height: 36.99rem) {
+  .motion-on .lift-reel::after { display: block; height: 70svh; content: ""; }
+  .motion-on .lift-sticky { position: sticky; top: 0; min-height: 100svh; }
+  .motion-on .lift-number { font-size: clamp(11rem, min(50vw, 76svh), 28rem); }
 }
 
 .lift-log {
@@ -440,6 +444,21 @@
   font-variant-numeric: tabular-nums;
   opacity: 0;
   pointer-events: none;
+}
+@media (max-height: 36.99rem) {
+  .roadmap-pinned .roadmap-intro h2 { font-size: clamp(2.6rem, min(7vw, 14svh), 5.6rem); }
+  .roadmap-pinned .roadmap-sheet-inner {
+    gap: .6rem;
+    padding-block: clamp(.9rem, 3.35svh, 1.8rem) clamp(3.55rem, 10svh, 4.2rem);
+  }
+  .roadmap-pinned .roadmap-week-number span { font-size: clamp(1.65rem, 5svh, 2.65rem); }
+  .roadmap-pinned .roadmap-week-number strong { font-size: clamp(6rem, min(58vw, 42svh), 18rem); }
+  .roadmap-pinned .roadmap-week-note h3 { font-size: clamp(1.8rem, min(4.9vw, 8svh), 3.3rem); }
+  .roadmap-pinned .roadmap-index { bottom: .85rem; }
+}
+@media (max-height: 28rem) {
+  .roadmap-pinned .roadmap-week-number strong { font-size: clamp(5.25rem, min(52vw, 37svh), 12rem); }
+  .roadmap-pinned .roadmap-week-note { padding-top: .65rem; }
 }
 .roadmap-index-current { min-width: 2ch; }
 .roadmap-index-line {

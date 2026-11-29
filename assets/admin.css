@@ -42,6 +42,21 @@
   font: 400 1rem/1.2 var(--body);
 }
 .admin-page :is(button, input, select):disabled { opacity: .55; cursor: default; }
+.admin-page .admin-remember {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.admin-remember input {
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--ink);
+}
 .admin-page .action { min-height: 44px; }
 .admin-create { margin-block: 1.5rem 1rem; }
 .admin-create summary { min-height: 44px; }

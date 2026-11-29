@@ -75,7 +75,8 @@ module.exports = async function adminPanel(request, response) {
     if (invalid || !request.headers.origin) return json(response, invalid || 403, { error: "invalid_request" });
   }
   const settings = admin.config();
-  if (!settings || !store.settings()) return json(response, 503, { error: "admin_not_configured" });
+  if (!settings) return json(response, 503, { error: "admin_not_configured" });
+  if (!store.settings()) return json(response, 503, { error: "admin_unavailable" });
 
   const query = new URL(request.url, "https://admin.invalid").searchParams;
   const action = query.get("action");

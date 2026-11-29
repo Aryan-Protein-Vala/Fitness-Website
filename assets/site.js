@@ -28,6 +28,11 @@
 
   const root = document.documentElement;
   const motionPreference = matchMedia("(prefers-reduced-motion: no-preference)");
+  const motionToggle = document.querySelector(".motion-toggle");
+  const motionKey = "ap-scroll-animations";
+  let motionOverride = false;
+  try { motionOverride = localStorage.getItem(motionKey) === "enabled"; } catch { /* Use the device preference. */ }
+  const shouldAnimate = () => motionPreference.matches || motionOverride;
   const wheelInput = matchMedia("(any-pointer: fine)");
   const hero = document.querySelector(".hero");
   const heroMedia = document.querySelector(".hero-media");
@@ -119,7 +124,7 @@
 
   function measureRoadmap() {
     const base = parseFloat(getComputedStyle(root).fontSize);
-    if (root.clientHeight < 31 * base) {
+    if (root.clientHeight < 22 * base) {
       resetRoadmap();
       scheduleScene();
       return;
@@ -179,7 +184,7 @@
     if (!roadmapGeometry) return;
 
     roadmapGeometry.start = roadmap.getBoundingClientRect().top + window.scrollY;
-    updateRoadmap(lenis?.scroll ?? window.scrollY);
+    updateRoadmap(window.scrollY);
   }
 
   // Course details and font changes can move the section without a window resize.
@@ -276,7 +281,7 @@
   function renderScene(time) {
     frame = 0;
     // Keep off-screen scenes out of the frame budget while the rail fills the viewport.
-    if (updateRoadmap(lenis?.scroll ?? window.scrollY)) {
+    if (updateRoadmap(window.scrollY)) {
       paperAnimation = null;
       paperOverride = null;
       return;
@@ -348,7 +353,7 @@
     lenis?.destroy();
     lenis = undefined;
 
-    if (motionPreference.matches && wheelInput.matches && typeof window.Lenis === "function") {
+    if (shouldAnimate() && wheelInput.matches && typeof window.Lenis === "function") {
       lenis = new window.Lenis({
         autoRaf: true,
         smoothWheel: true,
@@ -357,13 +362,17 @@
         stopInertiaOnNavigate: true,
         lerp: .084,
       });
-      lenis.on("scroll", ({ scroll }) => updateRoadmap(scroll));
+      lenis.on("scroll", () => updateRoadmap(window.scrollY));
     }
   }
 
   function syncMotion() {
-    const enabled = motionPreference.matches;
+    const enabled = shouldAnimate();
     root.classList.toggle("motion-on", enabled);
+    if (motionToggle) {
+      motionToggle.hidden = motionPreference.matches;
+      motionToggle.textContent = motionOverride ? "Use reduced motion" : "Enable scroll animations";
+    }
     unwrap.hidden = !enabled;
 
     if (enabled) {
@@ -490,15 +499,20 @@
   }
 
   unwrap.addEventListener("click", flipPaper);
+  motionToggle?.addEventListener("click", () => {
+    motionOverride = !motionOverride;
+    try { localStorage.setItem(motionKey, motionOverride ? "enabled" : "device"); } catch { /* Keep the preference for this page. */ }
+    syncMotion();
+  });
   motionPreference.addEventListener("change", syncMotion);
   wheelInput.addEventListener("change", syncWheel);
   syncMotion();
   document.fonts.ready.then(() => {
-    if (motionPreference.matches) measureRoadmap();
+    if (shouldAnimate()) measureRoadmap();
   });
   setupFooterLens();
 
-  if (motionPreference.matches && window.scrollY < 80) {
+  if (shouldAnimate() && window.scrollY < 80) {
     hero.classList.add("hero-enter");
     hero.addEventListener("animationend", () => hero.classList.remove("hero-enter"), { once: true });
   }

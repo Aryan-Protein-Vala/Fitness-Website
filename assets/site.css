@@ -282,6 +282,20 @@ h3 { font-size: clamp(2.25rem, 5vw, 3rem); }
   color: var(--paper);
   text-wrap: pretty;
 }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; }
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  font-size: .8125rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
 .hero-base {
   display: flex;
   align-items: center;
@@ -653,12 +667,12 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
-  .hero-media img { transform: none; scale: 1; }
-  .wrapping { display: none !important; }
+  html:not(.motion-on) .hero-media img { transform: none; scale: 1; }
+  html:not(.motion-on) .wrapping { display: none !important; }
 }
 
 @media (min-width: 44rem) and (max-width: 67.99rem) {
