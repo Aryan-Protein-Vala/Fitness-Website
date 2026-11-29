@@ -10,10 +10,16 @@
   display: grid;
 }
 .lift-layout {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  gap: clamp(.8rem, 2.5svh, 1.5rem);
   padding-block: clamp(1.4rem, 5vh, 3.25rem);
+}
+.lift-journal-slot {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  pointer-events: none;
 }
 .lift-register {
   display: flex;
@@ -159,10 +165,8 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
 }
 
 .lift-log {
-  position: absolute;
-  inset: 46.5% auto auto 67.6%;
-  width: min(80vw, 42rem);
-  transform: translate(-50%, -50%);
+  width: min(100%, 80vw, 42rem);
+  transform: translate3d(var(--log-x, 169vw), 0, 0);
   box-shadow: 0 0 0 1px rgb(21 22 19 / 18%);
   padding: clamp(.85rem, 3.2vw, 2rem);
   background: #f7f5eb;
@@ -207,6 +211,18 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
 .lift-log-table td {
   padding: .22em 0;
   font: 750 clamp(1.18rem, 3.8vw, 2.3rem)/1 var(--display);
+}
+@media (max-width: 43.99rem) {
+  .lift-log-header { font-size: .7rem; gap: .25rem .45rem; }
+  .lift-log-title { font-size: clamp(1.9rem, 8vw, 3.5rem); }
+}
+
+@media (max-height: 36.99rem) {
+  .lift-layout { gap: .75rem; padding-block: clamp(.85rem, 3svh, 1.6rem); }
+  .lift-log { padding: clamp(.65rem, 2svh, 1rem); }
+  .lift-log-title { font-size: clamp(1.9rem, min(8vw, 9svh), 4.1rem); }
+  .lift-log-table td { font-size: clamp(1.08rem, min(3.8vw, 4.5svh), 1.75rem); }
+  .lift-caption h2 { font-size: clamp(2.8rem, min(12vw, 13svh), 6.4rem); }
 }
 
 .buy-action {

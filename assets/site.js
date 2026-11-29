@@ -258,6 +258,7 @@
       "--type-shift": `${-34 * (1 - roll) - 84 * leave}px`,
       "--target-shift": `${-6 * leave}%`,
       "--sheet-x": `${62 - 100 * tear}%`,
+      "--log-x": `${169 * (1 - tear)}vw`,
     });
   }
 
