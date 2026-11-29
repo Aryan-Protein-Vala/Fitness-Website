@@ -17,6 +17,7 @@
     <form class="checkout-email" hidden>
       <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
       <button class="action action-acid" type="submit">Continue to pay</button>
+      <p class="checkout-policy-links"><a href="/terms" target="_blank" rel="noopener">Terms</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/refunds" target="_blank" rel="noopener">Refunds</a> · <a href="/delivery" target="_blank" rel="noopener">Delivery</a></p>
     </form>
     <div class="checkout-actions">
       <button class="action action-acid checkout-retry" type="button" hidden>Check payment again</button>
@@ -128,7 +129,7 @@
       if (result.status === "captured") {
         remember(null);
         const copy = result.library
-          ? "Your sample reader is unlocked. Share your payment reference with Aryan on WhatsApp for the complete PDF."
+          ? "Your full guide is ready to read in My Guides."
           : `Payment for ${result.label} is confirmed. Share your payment reference with Aryan on WhatsApp for PDF delivery.`;
         showStatus("Payment confirmed", copy, { paymentId: result.paymentId, open: false, hasLibrary: result.library });
       } else if (result.status === "refunded" || result.status === "failed") {
@@ -193,7 +194,7 @@
       release(attempt);
       if (error.message === "email_required") {
         emailSelection = { action, slug };
-        showStatus("Your email", "Use this email to identify your guide library. The online reader currently has sample pages. Aryan sends your complete PDF on WhatsApp.", { askEmail: true });
+        showStatus("Your email", "Use this email for My Guides. Once payment is confirmed, your full guide will be ready to read there.", { askEmail: true });
         return;
       }
       const copy = error.message === "checkout_unavailable"

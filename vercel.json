@@ -4,6 +4,11 @@
   "buildCommand": "node scripts/build.cjs",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/my-guides", "destination": "/my-guides.html" }
+    { "source": "/my-guides", "destination": "/my-guides.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/refunds", "destination": "/refunds.html" },
+    { "source": "/delivery", "destination": "/delivery.html" },
+    { "source": "/contact", "destination": "/contact.html" }
   ]
 }

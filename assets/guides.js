@@ -11,6 +11,7 @@
   const codeOutput = recoveryCode.querySelector(".guide-code-output");
   const article = document.querySelector(".guide-article");
   const selectedGuide = new URL(location.href).searchParams.get("guide");
+  let autoChecked = false;
 
   async function request(query = {}, body) {
     const response = await fetch(`/api/guides?${new URLSearchParams(query)}`, {
@@ -37,7 +38,7 @@
     const name = document.createElement("strong");
     name.textContent = guide.label;
     const action = document.createElement("span");
-    action.textContent = "Open sample ↗";
+    action.textContent = "Read guide ↗";
     link.append(image, name, action);
     card.append(link);
     return card;
@@ -72,29 +73,6 @@
     }
   }
 
-  function showGuide(guide) {
-    article.querySelector(".guide-series").textContent = guide.label;
-    const title = article.querySelector("h2");
-    title.textContent = guide.title;
-    article.querySelector(".guide-lede").textContent = guide.introduction;
-    article.querySelector(".guide-reference").textContent = `Personal copy · ${guide.reference}`;
-    const chapters = article.querySelector(".guide-chapters");
-    chapters.replaceChildren();
-    for (const [name, text] of guide.chapters) {
-      const chapter = document.createElement("li");
-      const copy = document.createElement("div");
-      const heading = document.createElement("h3");
-      heading.textContent = name;
-      const paragraph = document.createElement("p");
-      paragraph.textContent = text;
-      copy.append(heading, paragraph);
-      chapter.append(copy);
-      chapters.append(chapter);
-    }
-    article.hidden = false;
-    title.focus({ preventScroll: true });
-  }
-
   async function loadLibrary() {
     status.textContent = "Opening your library…";
     recovery.hidden = true;
@@ -104,15 +82,13 @@
       email.textContent = data.email;
       account.hidden = false;
       status.textContent = "";
-      if (selectedGuide) {
-        try {
-          showGuide(await request({ action: "read", guide: selectedGuide }));
-          return;
-        } catch (error) {
-          if (error.message !== "guide_not_found") throw error;
-          status.textContent = "This guide is unavailable in your library.";
-        }
+      const selected = data.guides.find((guide) => guide.slug === selectedGuide);
+      if (selected) {
+        const { openGuide } = await import("./guide-reader.js");
+        await openGuide(article, selected);
+        return;
       }
+      if (selectedGuide) status.textContent = "This guide is unavailable in your library.";
       shelf.replaceChildren(...data.guides.map(guideCard));
       showPending(data.pending);
       recoveryCode.hidden = !data.guides.length;
@@ -124,6 +100,12 @@
       library.hidden = false;
       if (!status.textContent && !data.guides.length && !data.pending.length) {
         status.textContent = "There are no unlocked guides in this library.";
+      }
+      if (!autoChecked && data.pending.length) {
+        autoChecked = true;
+        void request({ action: "check" }, { orderId: data.pending[0].orderId }).then((result) => {
+          if (result.status === "captured") return loadLibrary();
+        }).catch(() => {});
       }
     } catch (error) {
       if (error.message === "sign_in_required") {
@@ -185,6 +167,10 @@
       status.textContent = "We couldn’t sign you out. Try again in a moment.";
       button.disabled = false;
     }
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) location.reload();
   });
 
   void loadLibrary();

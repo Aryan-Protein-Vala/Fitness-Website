@@ -1,6 +1,6 @@
 const { credentials, json, orderPattern, programs, razorpay, sameOriginJson } = require("../server/commerce");
 const store = require("../server/guide-store");
-const samples = require("../server/sample-guides");
+const { guideSlugs, personalizedDocument } = require("../server/guide-documents");
 
 function viewOrders(orders) {
   const guides = new Map();
@@ -10,7 +10,7 @@ function viewOrders(orders) {
       pending.push({ orderId: order.order_id, label: programs.get(order.program).label });
     }
     if (order.status !== "captured") continue;
-    const slugs = order.program === "bundle" ? Object.keys(samples) : [order.program];
+    const slugs = order.program === "bundle" ? guideSlugs : [order.program];
     for (const slug of slugs) {
       if (!guides.has(slug)) guides.set(slug, {
         slug,
@@ -54,13 +54,18 @@ module.exports = async function guideLibrary(request, response) {
     const reader = await store.readerFor(request);
     if (!reader) return json(response, 401, { error: "sign_in_required" });
 
-    if (method === "GET" && action === "read") {
+    if (method === "GET" && action === "document") {
       const slug = query.get("guide");
-      if (!Object.hasOwn(samples, slug)) return json(response, 404, { error: "guide_not_found" });
+      if (!guideSlugs.includes(slug)) return json(response, 404, { error: "guide_not_found" });
       const { guides } = viewOrders(await store.readerOrders(reader, { status: "eq.captured" }));
       const guide = guides.find((item) => item.slug === slug);
       if (!guide) return json(response, 404, { error: "guide_not_found" });
-      return json(response, 200, { ...guide, ...samples[slug] });
+      const document = await personalizedDocument(slug, guide.reference);
+      response.setHeader("Content-Type", "application/pdf");
+      response.setHeader("Content-Disposition", `inline; filename="${slug}.pdf"`);
+      response.setHeader("X-Content-Type-Options", "nosniff");
+      response.setHeader("Cross-Origin-Resource-Policy", "same-origin");
+      return response.end(document);
     }
 
     if (method === "GET" && !action) {

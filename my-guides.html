@@ -39,7 +39,7 @@
         <label>Recovery code <input type="text" name="code" autocapitalize="none" spellcheck="false" autocomplete="off" maxlength="40" required></label>
         <button class="action action-ink" type="submit">Restore access</button>
       </form>
-      <p class="guides-support">Need help with a purchase? <a href="https://wa.me/message/FXVMZMLJMCZ5E1">Message Aryan</a>.</p>
+      <p class="guides-support">Need help with a purchase? <a href="/contact">Contact support</a>.</p>
     </section>
 
     <section class="guide-library" aria-label="Your purchases" hidden>
@@ -55,16 +55,23 @@
 
     <article class="guide-article" hidden>
       <a class="guide-return" href="/my-guides">← My guides</a>
-      <div class="guide-sheet">
-        <div class="guide-sheet-masthead"><span>AP TRAINING</span><span>Sample edition</span></div>
-        <header>
-          <p class="guide-series"></p>
-          <h2 tabindex="-1"></h2>
-          <p class="guide-lede"></p>
-        </header>
-        <ol class="guide-chapters"></ol>
-        <footer class="guide-reference"></footer>
+      <header class="guide-reader-heading">
+        <h1 tabindex="-1"></h1>
+        <p class="guide-reference"></p>
+      </header>
+      <div class="guide-reader-controls" role="group" aria-label="Guide viewer" hidden>
+        <button type="button" data-page-step="-1" aria-label="Previous page">←</button>
+        <form class="guide-page-form">
+          <label>Page <input name="page" type="number" inputmode="numeric" min="1" required></label>
+          <span class="guide-page-total"></span>
+        </form>
+        <button type="button" data-page-step="1" aria-label="Next page">→</button>
+        <label class="guide-zoom"><span class="sr-only">Zoom</span>
+          <select><option value="1">Fit width</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>
+        </label>
       </div>
+      <p class="guide-reader-status" role="status"></p>
+      <div class="guide-page-view" role="region" aria-label="Guide page" tabindex="0" hidden></div>
     </article>
   </main>
 </body>
