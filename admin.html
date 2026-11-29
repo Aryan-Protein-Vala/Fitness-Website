@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Store admin | Aryan Pandit</title>
+  <link rel="icon" href="/assets/imagery/favicon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+  <script defer src="/assets/admin.js"></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="admin-header">
+    <div class="shell">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AP</span> Aryan Pandit</a>
+      <button class="admin-signout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+  <main class="shell admin-main" id="main">
+    <h1>Store admin</h1>
+    <p class="admin-status" role="status"></p>
+    <noscript><p>Enable JavaScript to open store admin.</p></noscript>
+
+    <form class="admin-login admin-surface" hidden>
+      <h2>Sign in</h2>
+      <label>Username <input name="username" type="text" autocomplete="username" maxlength="254" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+      <button class="action action-ink" type="submit">Sign in</button>
+    </form>
+
+    <div class="admin-workspace" hidden>
+      <details class="admin-create admin-surface">
+        <summary>Add a buyer manually</summary>
+        <p>Create a library and generate a recovery code to send to the buyer.</p>
+        <form class="admin-inline-form">
+          <label>Buyer email <input name="email" type="email" maxlength="254" required></label>
+          <label>Guide <select name="program" required></select></label>
+          <button class="action action-ink" type="submit">Create library</button>
+        </form>
+      </details>
+      <div class="admin-grid">
+        <section class="admin-surface admin-buyers" aria-labelledby="admin-buyers-title">
+          <h2 id="admin-buyers-title">Buyers</h2>
+          <form class="admin-search">
+            <label>Search <input name="q" type="search" placeholder="Email, order ID, or payment ID" maxlength="254"></label>
+            <div class="admin-inline-form">
+              <label>Show <select name="filter">
+                <option value="all">All libraries</option><option value="paid">Paid</option>
+                <option value="pending">Pending</option><option value="refunded">Refunded</option>
+                <option value="manual">Manual access</option><option value="blocked">Blocked</option>
+              </select></label>
+              <button class="action action-ink" type="submit">Filter</button>
+            </div>
+          </form>
+          <p class="admin-list-status" role="status"></p>
+          <ul class="admin-results"></ul>
+          <div class="admin-pagination" hidden>
+            <button class="admin-button admin-previous" type="button">← Previous</button>
+            <span class="admin-page-number"></span>
+            <button class="admin-button admin-next" type="button">Next →</button>
+          </div>
+        </section>
+        <section class="admin-surface admin-buyer" aria-labelledby="admin-buyer-title" hidden>
+          <header class="admin-buyer-header">
+            <h2 id="admin-buyer-title" tabindex="-1"></h2>
+            <p class="admin-buyer-state"></p>
+          </header>
+          <div class="admin-credentials" hidden>
+            <label>Buyer’s recovery code <input type="text" readonly autocomplete="off" spellcheck="false"></label>
+            <button class="action action-ink" type="button">Copy code</button>
+            <p>Send this code privately. The buyer can restore access using their email and this code at <a href="/my-guides">My Guides</a>.</p>
+          </div>
+          <section class="admin-block">
+            <h3>Payment history</h3>
+            <ul class="admin-orders"></ul>
+          </section>
+          <section class="admin-block">
+            <h3>Manual access</h3>
+            <form class="admin-grant admin-inline-form">
+              <label>Guide <select name="program" required></select></label>
+              <button class="action action-ink" type="submit">Grant access</button>
+            </form>
+            <ul class="admin-grants"></ul>
+          </section>
+          <section class="admin-block">
+            <h3>Manage library</h3>
+            <div class="admin-toolbar">
+              <button class="admin-button" type="button" data-action="recovery">Replace recovery code</button>
+              <button class="admin-button admin-block-button" type="button" data-action="block">Block library</button>
+            </div>
+          </section>
+          <details class="admin-block admin-activity" hidden>
+            <summary>Recent changes</summary>
+            <ul></ul>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <template id="admin-programs">
+    <option value="fat-loss">Fat Loss</option><option value="body-recomp">Body Recomp</option>
+    <option value="muscle-gain">Muscle Gain</option><option value="bundle">Complete Set</option>
+  </template>
+</body>
+</html>

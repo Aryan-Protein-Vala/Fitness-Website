@@ -3,7 +3,18 @@
   "framework": null,
   "buildCommand": "node scripts/build.cjs",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/:page(admin|admin.html)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'" }
+      ]
+    }
+  ],
   "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
     { "source": "/my-guides", "destination": "/my-guides.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/privacy", "destination": "/privacy.html" },

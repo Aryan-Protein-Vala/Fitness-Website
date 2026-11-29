@@ -2,23 +2,22 @@ const { credentials, json, orderPattern, programs, razorpay, sameOriginJson } = 
 const store = require("../server/guide-store");
 const { guideSlugs, personalizedDocument } = require("../server/guide-documents");
 
-function viewOrders(orders) {
+function viewLibrary(orders, grants) {
   const guides = new Map();
   const pending = [];
+  function add(program, reference) {
+    const slugs = program === "bundle" ? guideSlugs : [program];
+    for (const slug of slugs) {
+      if (!guides.has(slug)) guides.set(slug, { slug, label: programs.get(slug).label, reference });
+    }
+  }
   for (const order of orders) {
     if (order.status === "pending") {
       pending.push({ orderId: order.order_id, label: programs.get(order.program).label });
     }
-    if (order.status !== "captured") continue;
-    const slugs = order.program === "bundle" ? guideSlugs : [order.program];
-    for (const slug of slugs) {
-      if (!guides.has(slug)) guides.set(slug, {
-        slug,
-        label: programs.get(slug).label,
-        reference: `AP-${order.order_id.slice(6)}`,
-      });
-    }
+    if (order.status === "captured") add(order.program, `AP-${order.order_id.slice(6)}`);
   }
+  for (const grant of grants) add(grant.program, `AP-M-${grant.id.replaceAll("-", "").slice(0, 16)}`);
   return { guides: [...guides.values()], pending };
 }
 
@@ -44,6 +43,7 @@ module.exports = async function guideLibrary(request, response) {
     if (method === "POST" && action === "recover") {
       const code = typeof body?.code === "string" ? body.code.trim() : "";
       const success = await store.recover(response, store.emailAddress(body?.email), code);
+      if (success === "blocked") return json(response, 403, { error: "library_blocked" });
       return json(response, success ? 200 : 403, success ? { restored: true } : { error: "invalid_recovery" });
     }
     if (method === "POST" && action === "sign-out") {
@@ -53,11 +53,15 @@ module.exports = async function guideLibrary(request, response) {
 
     const reader = await store.readerFor(request);
     if (!reader) return json(response, 401, { error: "sign_in_required" });
+    if (reader.blocked_at) return json(response, 403, { error: "library_blocked" });
 
     if (method === "GET" && action === "document") {
       const slug = query.get("guide");
       if (!guideSlugs.includes(slug)) return json(response, 404, { error: "guide_not_found" });
-      const { guides } = viewOrders(await store.readerOrders(reader, { status: "eq.captured" }));
+      const { guides } = viewLibrary(...await Promise.all([
+        store.readerOrders(reader, { status: "eq.captured" }),
+        store.readerGrants(reader),
+      ]));
       const guide = guides.find((item) => item.slug === slug);
       if (!guide) return json(response, 404, { error: "guide_not_found" });
       const document = await personalizedDocument(slug, guide.reference);
@@ -72,13 +76,16 @@ module.exports = async function guideLibrary(request, response) {
       return json(response, 200, {
         email: reader.email,
         hasRecoveryCode: Boolean(reader.recovery_hash),
-        ...viewOrders(await store.readerOrders(reader)),
+        ...viewLibrary(...await Promise.all([store.readerOrders(reader), store.readerGrants(reader)])),
       });
     }
 
     if (method === "POST" && action === "make-code") {
-      const [order] = await store.readerOrders(reader, { status: "eq.captured", limit: 1 });
-      if (!order) return json(response, 403, { error: "no_purchases" });
+      const [orders, grants] = await Promise.all([
+        store.readerOrders(reader, { status: "eq.captured", limit: 1 }),
+        store.readerGrants(reader),
+      ]);
+      if (!orders.length && !grants.length) return json(response, 403, { error: "no_purchases" });
       return json(response, 200, { code: await store.generateRecoveryCode(reader) });
     }
 

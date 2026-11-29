@@ -51,7 +51,7 @@ async function readerFor(request) {
   const [session] = await query("ap_guide_sessions", {
     token_hash: `eq.${tokenHash}`,
     expires_at: `gt.${new Date().toISOString()}`,
-    select: "ap_guide_readers(id,email,recovery_hash)",
+    select: "ap_guide_readers(id,email,recovery_hash,blocked_at)",
   });
   return session?.ap_guide_readers || null;
 }
@@ -75,8 +75,7 @@ async function endSession(request, response) {
   response.setHeader("Set-Cookie", `${cookieName}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
 }
 
-async function saveOrder(request, response, order, program, email) {
-  let reader = await readerFor(request);
+async function saveOrder(response, order, program, email, reader) {
   const needsSession = reader?.email !== email;
   if (needsSession) {
     [reader] = await query("ap_guide_readers", { select: "id" }, {
@@ -100,10 +99,18 @@ async function saveOrder(request, response, order, program, email) {
 function readerOrders(reader, filters = {}) {
   return query("ap_guide_orders", {
     reader_id: `eq.${reader.id}`,
-    select: "order_id,program,amount,currency,status,payment_id",
+    select: "order_id,program,amount,currency,status,payment_id,created_at",
     order: "created_at.desc",
     limit: 100,
     ...filters,
+  });
+}
+
+function readerGrants(reader) {
+  return query("ap_guide_grants", {
+    reader_id: `eq.${reader.id}`,
+    select: "id,program,created_at",
+    order: "created_at.desc",
   });
 }
 
@@ -140,11 +147,12 @@ async function recover(response, email, code) {
   if (!email || !codePattern.test(code || "")) return false;
   const [reader] = await query("ap_guide_readers", {
     recovery_hash: `eq.${hash(code)}`,
-    select: "id,email",
+    select: "id,email,blocked_at",
   });
   if (!reader || reader.email !== email) return false;
+  if (reader.blocked_at) return "blocked";
   await startSession(response, reader);
   return true;
 }
 
-module.exports = { settings, emailAddress, readerFor, saveOrder, readerOrders, recordPayment, generateRecoveryCode, recover, endSession };
+module.exports = { settings, emailAddress, hash, query, readerFor, saveOrder, readerOrders, readerGrants, recordPayment, generateRecoveryCode, recover, endSession };

@@ -112,7 +112,9 @@
         status.textContent = "Purchased a guide on another device?";
         recovery.hidden = false;
       } else {
-        status.textContent = "The guide library is unavailable right now. If you’ve already paid, message Aryan for help.";
+        status.textContent = error.message === "library_blocked"
+          ? "Access to this library has been paused. Contact support for help."
+          : "The guide library is unavailable right now. If you’ve already paid, contact support for help.";
         recovery.querySelector("form").hidden = true;
         recovery.querySelector("h2").hidden = true;
         recovery.querySelector("p").hidden = true;
@@ -133,6 +135,8 @@
     } catch (error) {
       status.textContent = error.message === "invalid_recovery"
         ? "That email and recovery code don’t match."
+        : error.message === "library_blocked"
+        ? "Access to this library has been paused. Contact support for help."
         : "We couldn’t restore your library. Try again in a moment.";
     } finally {
       submit.disabled = false;

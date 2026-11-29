@@ -197,6 +197,10 @@
         showStatus("Your email", "Use this email for My Guides. Once payment is confirmed, your full guide will be ready to read there.", { askEmail: true });
         return;
       }
+      if (error.message === "library_blocked") {
+        showStatus("Library paused", "Your guide library is paused. Contact Aryan before paying for another guide.");
+        return;
+      }
       const copy = error.message === "checkout_unavailable"
         ? "Online checkout is being set up. Message Aryan on WhatsApp to arrange your purchase."
         : "Razorpay checkout couldn’t open. Try Buy now again or message Aryan on WhatsApp.";

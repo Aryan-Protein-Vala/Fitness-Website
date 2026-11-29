@@ -13,6 +13,10 @@ async function createOrder(request, response, auth, program, slug) {
   const library = Boolean(guideStore.settings());
   const email = guideStore.emailAddress(request.body?.email);
   if (library && !email) return json(response, 400, { error: "email_required" });
+  const reader = library ? await guideStore.readerFor(request) : null;
+  if (reader?.blocked_at && reader.email === email) {
+    return json(response, 403, { error: "library_blocked" });
+  }
 
   const order = await razorpay(auth, "orders", {
     amount: program.amount,
@@ -26,7 +30,7 @@ async function createOrder(request, response, auth, program, slug) {
     throw new Error("Unexpected Razorpay order");
   }
 
-  if (library) await guideStore.saveOrder(request, response, order, slug, email);
+  if (library) await guideStore.saveOrder(response, order, slug, email, reader);
 
   return json(response, 201, {
     key: auth.key,

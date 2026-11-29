@@ -2,7 +2,7 @@ const { mkdirSync, cpSync, writeFileSync } = require("node:fs");
 const policies = require("../legal/pages.cjs");
 
 mkdirSync("dist", { recursive: true });
-for (const path of ["index.html", "my-guides.html", "robots.txt", "sitemap.xml", "assets"]) {
+for (const path of ["index.html", "my-guides.html", "admin.html", "robots.txt", "sitemap.xml", "assets"]) {
   cpSync(path, `dist/${path}`, { recursive: true });
 }
 
