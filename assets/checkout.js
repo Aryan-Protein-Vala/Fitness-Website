@@ -129,7 +129,7 @@
       if (result.status === "captured") {
         remember(null);
         const copy = result.library
-          ? "Your full guide is ready to read in My Guides."
+          ? "Your training plan is unlocked in My Guides."
           : `Payment for ${result.label} is confirmed. Share your payment reference with Aryan on WhatsApp for PDF delivery.`;
         showStatus("Payment confirmed", copy, { paymentId: result.paymentId, open: false, hasLibrary: result.library });
       } else if (result.status === "refunded" || result.status === "failed") {
@@ -194,7 +194,7 @@
       release(attempt);
       if (error.message === "email_required") {
         emailSelection = { action, slug };
-        showStatus("Your email", "Use this email for My Guides. Once payment is confirmed, your full guide will be ready to read there.", { askEmail: true });
+        showStatus("Your email", "Use this email for My Guides. Your training plan will unlock there once payment is confirmed.", { askEmail: true });
         return;
       }
       if (error.message === "library_blocked") {
@@ -203,7 +203,7 @@
       }
       const copy = error.message === "checkout_unavailable"
         ? "Online checkout is being set up. Message Aryan on WhatsApp to arrange your purchase."
-        : "Razorpay checkout couldn’t open. Try Buy now again or message Aryan on WhatsApp.";
+        : "Razorpay checkout couldn’t open. Try opening checkout again or message Aryan on WhatsApp.";
       showStatus("Checkout unavailable", copy);
     }
   }

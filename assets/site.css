@@ -273,9 +273,14 @@ h3 { font-size: clamp(2.25rem, 5vw, 3rem); }
   font-size: clamp(4rem, 19vw, 9.9rem);
   line-height: .86;
   letter-spacing: -.024em;
+  text-transform: uppercase;
 }
 .hero h1 span { display: block; width: fit-content; }
-.hero h1 span + span { margin-top: .08em; color: var(--acid); }
+.hero h1 span + span {
+  margin-top: .13em;
+  color: var(--acid);
+  font-size: min(10.5vw, 7.4rem);
+}
 .hero-desc {
   max-width: 32ch;
   margin: 1.4rem 0 1.12rem;

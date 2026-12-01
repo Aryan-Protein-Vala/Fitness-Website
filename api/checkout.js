@@ -92,14 +92,14 @@ function checkoutPage(program, slug, configured) {
   <main class="shell checkout-shell">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AP</span> Aryan Pandit</a>
     <div class="checkout-message">
-      <p class="checkout-kind">Digital training program · ₹${price}</p>
+      <p class="checkout-kind">The 1% Physique Manual · ₹${price}</p>
       <h1>${program.label}</h1>
-      <p>${configured ? "Continue to Razorpay checkout. Message Aryan on WhatsApp if you need help."
+      <p>${configured ? "Pay once to unlock your training plan in My Guides. Message Aryan on WhatsApp if you need help."
         : "Online checkout is being set up. Message Aryan on WhatsApp to arrange your purchase and PDF delivery."}</p>
       <div class="checkout-actions">
         ${configured ? `<button type="button" class="action action-acid buy-action" data-program="${slug}" hidden><span>Open checkout</span></button>` : ""}
         <a class="action ${configured ? "action-outline" : "action-acid"}" href="${support}">Message Aryan</a>
-        <a class="action action-outline" href="/#programs">Back to programs</a>
+        <a class="action action-outline" href="/#programs">Back to training tracks</a>
       </div>
     </div>
   </main>
