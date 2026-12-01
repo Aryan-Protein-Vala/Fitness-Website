@@ -300,8 +300,50 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
 .roadmap { overflow: clip; }
 .roadmap-stage { position: relative; padding-block: clamp(4rem, 9vw, 8rem); }
 .roadmap-overview { margin-bottom: clamp(2rem, 5vw, 4rem); }
-.roadmap-intro p { max-width: 35ch; margin-top: 1.1rem; color: var(--muted); }
-.roadmap-preview, .roadmap-index { display: none; }
+.roadmap-register {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: clamp(.9rem, 2.5vw, 2rem);
+  padding-top: .55rem;
+  border-top: 1px solid var(--rule);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.roadmap-open-hint, .roadmap-deck, .roadmap-index { display: none; }
+.roadmap-open-hint { text-align: right; }
+.roadmap-open-hint span { display: inline-block; margin-inline-start: .25rem; }
+.roadmap-intro p { max-width: 37ch; margin-top: .75rem; color: var(--muted); }
+.roadmap-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(1.25rem, 3.2vw, 2.5rem) 0 0;
+  padding: 0;
+  gap: 1px;
+  list-style: none;
+}
+.roadmap-phase {
+  position: relative;
+  min-width: 0;
+  padding: clamp(.53rem, 1.65vw, 1.4rem);
+  border-top: 1px solid var(--week-rule);
+}
+.roadmap-phase::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: .22rem;
+  background: repeating-linear-gradient(90deg, var(--week-rule) 0 calc(100% - 1px), transparent calc(100% - 1px) 100%);
+  background-size: calc(100% / var(--phase-weeks, 3)) 100%;
+  content: "";
+}
+.roadmap-phase span {
+  font-size: .72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.roadmap-phase h3 { margin: .2rem 0 .25rem; font-size: clamp(1.05rem, 4.7vw, 2rem); }
+.roadmap-phase p { font-size: clamp(.73rem, 1.45vw, .875rem); line-height: 1.25; color: var(--week-copy); }
 .roadmap-skip {
   position: absolute;
   z-index: 4;
@@ -322,7 +364,7 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
   gap: 1px;
   list-style: none;
 }
-.roadmap-sheet {
+.roadmap-sheet, .roadmap-phase {
   min-width: 0;
   background: var(--week-ground);
   color: var(--week-ink);
@@ -332,12 +374,14 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
   --week-rule: var(--rule);
 }
 .roadmap-build {
+  --phase-weeks: 5;
   --week-ground: var(--ink);
   --week-ink: var(--paper);
   --week-copy: var(--muted-dark);
   --week-rule: var(--rule-dark);
 }
 .roadmap-peak {
+  --phase-weeks: 4;
   --week-ground: var(--acid);
   --week-copy: #343a19;
   --week-rule: rgb(21 22 19 / 34%);
@@ -387,20 +431,40 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
   height: 100svh;
   overflow: clip;
   isolation: isolate;
-  display: grid;
-  align-content: center;
   padding-block: 0;
 }
 .roadmap-pinned .roadmap-overview {
   display: grid;
-  align-items: center;
-  gap: clamp(1.2rem, 4vw, 4rem);
+  height: 100%;
+  grid-template: "register" auto "intro" auto "deck" minmax(0, 1fr) "phases" auto / minmax(0, 1fr);
+  row-gap: clamp(.65rem, 2.3svh, 1.35rem);
   margin-bottom: 0;
+  padding-block: clamp(.9rem, 3.5svh, 2.7rem);
+}
+.roadmap-pinned .roadmap-register { grid-area: register; margin: 0; }
+.roadmap-pinned .roadmap-open-hint { display: inline; }
+.roadmap-pinned .roadmap-intro { grid-area: intro; align-self: center; }
+.roadmap-pinned .roadmap-intro h2 { font-size: clamp(2.75rem, min(12.5vw, 9.8svh), 7rem); }
+.roadmap-pinned .roadmap-phases { grid-area: phases; margin: 0; }
+.roadmap-pinned .roadmap-deck {
+  grid-area: deck;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  border: 1px solid var(--rule);
+  container-type: size;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, rgb(21 22 19 / 7%) 23px 24px),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgb(21 22 19 / 7%) 23px 24px),
+    #eae8df;
 }
 .roadmap-pinned .roadmap-preview {
-  display: block;
-  width: min(100%, 36rem);
+  position: relative;
+  width: min(calc(100cqw - 1.7rem), calc((100cqh - 1.25rem) * var(--roadmap-aspect)));
   aspect-ratio: var(--roadmap-aspect, 1);
+  background: #ddd9cb;
+  box-shadow: .38rem .4rem 0 #d0ccbe, .65rem .65rem 0 #dbd8cb;
 }
 .roadmap-pinned .roadmap-window {
   position: absolute;
@@ -462,7 +526,7 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
   pointer-events: none;
 }
 @media (max-height: 36.99rem) {
-  .roadmap-pinned .roadmap-intro h2 { font-size: clamp(2.6rem, min(7vw, 14svh), 5.6rem); }
+  .roadmap-pinned .roadmap-intro h2 { font-size: clamp(2.6rem, min(12.5vw, 12svh), 5.6rem); }
   .roadmap-pinned .roadmap-sheet-inner {
     gap: .6rem;
     padding-block: clamp(.9rem, 3.35svh, 1.8rem) clamp(3.55rem, 10svh, 4.2rem);
@@ -617,7 +681,14 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
 
 @media (min-width: 44rem) {
   .roadmap-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .roadmap-pinned .roadmap-overview { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+  .roadmap-phases { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); }
+  .roadmap-phase h3 { font-size: clamp(1.55rem, 3.85vw, 2.75rem); }
+  .roadmap-pinned .roadmap-overview {
+    grid-template: "register register" auto "intro deck" minmax(min-content, 1fr) "phases phases" auto
+      / minmax(0, 1fr) minmax(0, .93fr);
+    column-gap: clamp(1.25rem, 4.2vw, 4.5rem);
+  }
+  .roadmap-pinned .roadmap-intro h2 { font-size: clamp(2.8rem, min(7.5vw, 14svh), 7rem); }
   .roadmap-pinned .roadmap-week-note { grid-template-columns: minmax(0, 1.15fr) minmax(0, .62fr); align-content: end; align-items: end; }
   .coaching-inner {
     grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr);
@@ -625,15 +696,6 @@ html.motion-on:not(.lenis) { scroll-behavior: smooth; }
     row-gap: clamp(1.3rem, 4vw, 3.4rem);
   }
   .coach-print { width: min(100%, 19rem); }
-}
-
-@media (max-width: 43.99rem) {
-  .roadmap-pinned .roadmap-preview {
-    width: auto;
-    height: clamp(10rem, 41svh, 24rem);
-    max-width: 100%;
-    justify-self: center;
-  }
 }
 
 .buy-action[aria-busy="true"] { opacity: .7; }

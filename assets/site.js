@@ -115,7 +115,7 @@
   function resetRoadmap() {
     roadmap.classList.remove("roadmap-pinned");
     roadmap.removeAttribute("style");
-    for (const layer of [roadmapWindow, roadmapTrack, roadmapIndex, roadmapFill]) {
+    for (const layer of [roadmapOverview, roadmapWindow, roadmapTrack, roadmapIndex, roadmapFill]) {
       layer.removeAttribute("style");
     }
     roadmapGeometry = undefined;
@@ -142,7 +142,8 @@
 
     // Leave every week in normal document flow if zoom or a short viewport
     // would make its number and notes overlap inside the pinned scene.
-    const fits = roadmapOverview.offsetHeight + base <= height && roadmapSheets.every((sheet) => {
+    const preview = roadmapPreview.getBoundingClientRect();
+    const fits = preview.height >= 5 * base && roadmapOverview.scrollHeight <= height + 1 && roadmapSheets.every((sheet) => {
       const styles = getComputedStyle(sheet);
       const padding = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
       const gaps = parseFloat(styles.rowGap) * 2;
@@ -156,7 +157,6 @@
     }
 
     const stage = roadmapStage.getBoundingClientRect();
-    const preview = roadmapPreview.getBoundingClientRect();
     const scale = Math.min(preview.width / width, preview.height / height);
     const introDistance = height * .68;
     const travelDistance = height * .62 * (roadmapSheets.length - 1);
@@ -215,6 +215,7 @@
       const closed = 1 - opening;
       roadmapWindow.style.transform = `translate3d(${x * closed}px, ${y * closed}px, 0) scale(${scale + (1 - scale) * opening})`;
       roadmapWindow.style.boxShadow = `0 0 0 1px rgb(21 22 19 / ${.45 * closed})`;
+      roadmapOverview.style.opacity = 1 - smoothstep(segment(opening, .3, .92));
       roadmapIndex.style.opacity = smoothstep(segment(opening, .86, 1));
     }
 
