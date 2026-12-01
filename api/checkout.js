@@ -94,7 +94,7 @@ function checkoutPage(program, slug, configured) {
     <div class="checkout-message">
       <p class="checkout-kind">The 1% Physique Manual · ₹${price}</p>
       <h1>${program.label}</h1>
-      <p>${configured ? "Pay once to unlock your training plan in My Guides. Message Aryan on WhatsApp if you need help."
+      <p>${configured ? "Pay once to unlock the 12-week plan in My Guides. Start with a split you can keep, then set up your meals and weekly check-in."
         : "Online checkout is being set up. Message Aryan on WhatsApp to arrange your purchase and PDF delivery."}</p>
       <div class="checkout-actions">
         ${configured ? `<button type="button" class="action action-acid buy-action" data-program="${slug}" hidden><span>Open checkout</span></button>` : ""}

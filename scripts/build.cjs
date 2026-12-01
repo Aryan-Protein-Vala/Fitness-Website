@@ -34,7 +34,7 @@ for (const [slug, page] of Object.entries(policies)) {
   <header class="guides-header">
     <div class="shell">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">AP</span> Aryan Pandit</a>
-      <a href="/#programs">Browse programs <span aria-hidden="true">↗</span></a>
+      <a href="/#programs">Compare tracks <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main class="shell policy-main" id="main">

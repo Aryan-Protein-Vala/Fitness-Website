@@ -499,6 +499,59 @@
     preference.addEventListener("change", clearLens);
   }
 
+  function setupWeekPreview() {
+    const tablist = document.querySelector(".week-tabs");
+    const tabs = [...tablist.querySelectorAll("button")];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+
+    function selectTab(index) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].toggleAttribute("inert", !selected);
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener("click", () => selectTab(index));
+      tab.addEventListener("keydown", (event) => {
+        let next;
+        switch (event.key) {
+          case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+          case "ArrowRight": next = (index + 1) % tabs.length; break;
+          case "Home": next = 0; break;
+          case "End": next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectTab(next);
+        tabs[next].focus();
+      });
+    });
+
+    selectTab(0);
+    tablist.hidden = false;
+  }
+
+  function setupStorefrontEntries() {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -12% 0px", threshold: .12 });
+
+    document.querySelectorAll(".program, .bundle, .week-preview, .coach-print, .footer-start")
+      .forEach((element) => observer.observe(element));
+  }
+
   unwrap.addEventListener("click", flipPaper);
   motionToggle?.addEventListener("click", () => {
     motionOverride = !motionOverride;
@@ -512,6 +565,8 @@
     if (shouldAnimate()) measureRoadmap();
   });
   setupFooterLens();
+  setupWeekPreview();
+  setupStorefrontEntries();
 
   if (shouldAnimate() && window.scrollY < 80) {
     hero.classList.add("hero-enter");

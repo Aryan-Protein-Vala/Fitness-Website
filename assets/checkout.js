@@ -129,7 +129,7 @@
       if (result.status === "captured") {
         remember(null);
         const copy = result.library
-          ? "Your training plan is unlocked in My Guides."
+          ? "Your plan is unlocked. Open My Guides and choose the weekly split that fits your schedule."
           : `Payment for ${result.label} is confirmed. Share your payment reference with Aryan on WhatsApp for PDF delivery.`;
         showStatus("Payment confirmed", copy, { paymentId: result.paymentId, open: false, hasLibrary: result.library });
       } else if (result.status === "refunded" || result.status === "failed") {
@@ -194,7 +194,7 @@
       release(attempt);
       if (error.message === "email_required") {
         emailSelection = { action, slug };
-        showStatus("Your email", "Use this email for My Guides. Your training plan will unlock there once payment is confirmed.", { askEmail: true });
+        showStatus("Your email", "Use this email to open My Guides after payment. You’ll find your weekly splits, meal examples and progress checks there.", { askEmail: true });
         return;
       }
       if (error.message === "library_blocked") {

@@ -38,7 +38,7 @@
     const name = document.createElement("strong");
     name.textContent = guide.label;
     const action = document.createElement("span");
-    action.textContent = "Read guide ↗";
+    action.textContent = "Open training plan ↗";
     link.append(image, name, action);
     card.append(link);
     return card;
@@ -74,7 +74,7 @@
   }
 
   async function loadLibrary() {
-    status.textContent = "Opening your library…";
+    status.textContent = "Opening your plans…";
     recovery.hidden = true;
     article.hidden = true;
     try {
@@ -88,7 +88,7 @@
         await openGuide(article, selected);
         return;
       }
-      if (selectedGuide) status.textContent = "This guide is unavailable in your library.";
+      if (selectedGuide) status.textContent = "This plan isn’t unlocked in My Guides.";
       shelf.replaceChildren(...data.guides.map(guideCard));
       showPending(data.pending);
       recoveryCode.hidden = !data.guides.length;
@@ -96,10 +96,10 @@
       codeButton.textContent = data.hasRecoveryCode ? "Replace recovery code" : "Create recovery code";
       recoveryCode.querySelector("p").textContent = data.hasRecoveryCode
         ? "Use your saved code on another device. Replacing it makes the previous code expire."
-        : "Save a private recovery code so you can reopen your guides if you clear browser data or switch devices.";
+        : "Save a private recovery code to reopen your plans after clearing browser data or switching devices.";
       library.hidden = false;
       if (!status.textContent && !data.guides.length && !data.pending.length) {
-        status.textContent = "There are no unlocked guides in this library.";
+        status.textContent = "Your unlocked training plans will appear here.";
       }
       if (!autoChecked && data.pending.length) {
         autoChecked = true;
@@ -109,7 +109,7 @@
       }
     } catch (error) {
       if (error.message === "sign_in_required") {
-        status.textContent = "Purchased a guide on another device?";
+        status.textContent = "Purchased a track on another device?";
         recovery.hidden = false;
       } else {
         status.textContent = error.message === "library_blocked"

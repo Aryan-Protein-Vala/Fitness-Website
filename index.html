@@ -26,6 +26,7 @@
   <link rel="icon" type="image/png" href="assets/imagery/favicon.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/chapters.css">
+  <link rel="stylesheet" href="assets/storefront.css">
   <link rel="stylesheet" href="assets/guides.css">
   <script defer src="assets/plan-finder.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
@@ -150,7 +151,7 @@
         <div class="hero-content">
           <p class="hero-kicker">A 12-week training system by Aryan Pandit</p>
           <h1 id="hero-title"><span>The 1%</span> <span>Physique Manual</span></h1>
-          <p class="hero-desc">Walk into the gym knowing what to lift. Build your meals around your goal and use your weekly progress to decide what to change.</p>
+          <p class="hero-desc">Know what you’re lifting before you walk in. Follow a gym split, eat for your goal, and use this week’s log to plan the next.</p>
           <div class="hero-actions">
             <a class="action action-acid" href="#programs">Choose your track</a>
             <button class="motion-toggle" type="button" hidden>Enable scroll animations</button>
@@ -199,7 +200,7 @@
           </div>
           <div class="lift-caption">
             <h2 id="lift-title">THE FIRST REP.</h2>
-            <p>Log your first set. Now you have a number to build on.</p>
+            <p>Log your first set. Build from that number.</p>
           </div>
         </div>
       </div>
@@ -210,7 +211,7 @@
         <header class="section-heading catalogue-heading">
           <h2 id="programs-title">PICK YOUR<br>TRACK.</h2>
           <div>
-            <p>Get leaner, build muscle or work on both. Choose what you want your next 12 weeks in the gym to be about.</p>
+            <p>What do you want your training to do? Each 12-week track pairs a gym schedule with a nutrition target and a way to check your progress.</p>
             <button class="action action-ink finder-trigger" type="button" aria-haspopup="dialog" aria-controls="plan-finder" hidden>
               Confused which one to buy? <span aria-hidden="true">+</span>
             </button>
@@ -249,86 +250,86 @@
         </dialog>
         <div class="program-grid">
           <article class="program" id="fat-loss" aria-labelledby="fatloss-title">
+            <div class="track-slip"><span>Gym days / week</span><strong>3, 4 or 6</strong></div>
             <div class="book-art">
+              <span class="cover-fold" aria-hidden="true"></span>
               <img src="assets/imagery/fat-loss.webp" alt="Fat Loss guide cover mockup" width="627" height="627" loading="lazy" decoding="async">
             </div>
             <div class="program-copy">
               <h3 id="fatloss-title">Fat Loss</h3>
-              <p>Keep strength training in your week while you work on getting leaner.</p>
+              <p>A cut built around strength training and weekly check-ins.</p>
               <div class="program-buy">
                 <span class="program-price">₹649</span>
                 <a class="action action-ink buy-action" href="api/checkout?program=fat-loss"><span>Buy Fat Loss</span></a>
               </div>
               <details class="program-details">
-                <summary>View the training split</summary>
+                <summary>Preview the plan</summary>
                 <div class="program-detail-body">
-                  <p><strong>Best for</strong> · Lifters who want to get leaner while keeping their strength.</p>
-                  <dl class="program-stats"><div><dt>Training days</dt><dd>3, 4 or 6</dd></div><div><dt>Pages</dt><dd>26</dd></div></dl>
-                  <h4>Sample training week</h4>
+                  <p>Choose full body over three days, upper/lower over four, or push/pull/legs over six.</p>
+                  <h4>A four-day week</h4>
                   <dl class="training-week"><div><dt>Mon</dt><dd>Upper A</dd></div><div><dt>Tue</dt><dd>Lower A</dd></div><div><dt>Thu</dt><dd>Upper B</dd></div><div><dt>Sat</dt><dd>Lower B</dd></div></dl>
-                  <h4>Nutrition and progress</h4>
-                  <ul><li>Calorie and protein guidance</li><li>Vegetarian and non-vegetarian meal examples</li><li>Progress tracking and plateau adjustments</li></ul>
-                  <p>If you are underweight or your priority is adding size, look at Muscle Gain.</p>
+                  <h4>Between sessions</h4>
+                  <p>Set your calorie and protein targets, use the Indian meal examples, and check your trend before adjusting food or activity.</p>
                 </div>
               </details>
             </div>
           </article>
           <article class="program" id="body-recomp" aria-labelledby="recomp-title">
+            <div class="track-slip"><span>Gym days / week</span><strong>2, 4 or 5</strong></div>
             <div class="book-art">
+              <span class="cover-fold" aria-hidden="true"></span>
               <img src="assets/imagery/body-recomp.webp" alt="Body Recomp guide cover mockup" width="627" height="627" loading="lazy" decoding="async">
             </div>
             <div class="program-copy">
               <h3 id="recomp-title">Body Recomp</h3>
-              <p>Work on losing fat and building muscle in the same 12 weeks.</p>
+              <p>Work on fat loss and muscle gain in the same training block.</p>
               <div class="program-buy">
                 <span class="program-price">₹649</span>
                 <a class="action action-ink buy-action" href="api/checkout?program=body-recomp"><span>Buy Body Recomp</span></a>
               </div>
               <details class="program-details">
-                <summary>View the training split</summary>
+                <summary>Preview the plan</summary>
                 <div class="program-detail-body">
-                  <p><strong>Best for</strong> · Beginners and returning lifters who want to get leaner and build muscle.</p>
-                  <dl class="program-stats"><div><dt>Training days</dt><dd>2, 4 or 5</dd></div><div><dt>Pages</dt><dd>30</dd></div></dl>
-                  <h4>Sample training week</h4>
+                  <p>Start with two full-body sessions or choose a four- or five-day split if you can train more often.</p>
+                  <h4>A five-day week</h4>
                   <dl class="training-week"><div><dt>Mon</dt><dd>Push</dd></div><div><dt>Tue</dt><dd>Pull</dd></div><div><dt>Wed</dt><dd>Legs</dd></div><div><dt>Thu</dt><dd>Rest</dd></div><div><dt>Fri</dt><dd>Upper</dd></div><div><dt>Sat</dt><dd>Lower</dd></div></dl>
-                  <h4>Nutrition and progress</h4>
-                  <ul><li>Nutrition guidance around maintenance calories</li><li>Vegetarian and non-vegetarian recomposition meal examples</li><li>How to track waist, weight and lifts together</li></ul>
-                  <p>If fat loss is your only priority, look at Fat Loss.</p>
+                  <h4>Between sessions</h4>
+                  <p>Build meals around maintenance calories. At your weekly check-in, look at your waist and lifts alongside your weight.</p>
                 </div>
               </details>
             </div>
           </article>
           <article class="program" id="muscle-gain" aria-labelledby="gain-title">
+            <div class="track-slip"><span>Gym days / week</span><strong>2, 4 or 5</strong></div>
             <div class="book-art">
+              <span class="cover-fold" aria-hidden="true"></span>
               <img src="assets/imagery/muscle-gain.webp" alt="Muscle Gain guide cover mockup" width="627" height="627" loading="lazy" decoding="async">
             </div>
             <div class="program-copy">
               <h3 id="gain-title">Muscle Gain</h3>
-              <p>Train for size with progressive lifting and a small calorie surplus.</p>
+              <p>Train for size with progressive lifting and a modest calorie surplus.</p>
               <div class="program-buy">
                 <span class="program-price">₹649</span>
                 <a class="action action-ink buy-action" href="api/checkout?program=muscle-gain"><span>Buy Muscle Gain</span></a>
               </div>
               <details class="program-details">
-                <summary>View the training split</summary>
+                <summary>Preview the plan</summary>
                 <div class="program-detail-body">
-                  <p><strong>Best for</strong> · Lean or average builds who want to put on muscle.</p>
-                  <dl class="program-stats"><div><dt>Training days</dt><dd>2, 4 or 5</dd></div><div><dt>Pages</dt><dd>30</dd></div></dl>
-                  <h4>Sample training week</h4>
+                  <p>Choose two full-body days, a four-day split or one of the five-day schedules.</p>
+                  <h4>A five-day week</h4>
                   <dl class="training-week"><div><dt>Mon</dt><dd>Upper</dd></div><div><dt>Tue</dt><dd>Lower</dd></div><div><dt>Wed</dt><dd>Upper</dd></div><div><dt>Thu</dt><dd>Rest</dd></div><div><dt>Fri</dt><dd>Lower</dd></div><div><dt>Sat</dt><dd>Upper</dd></div></dl>
-                  <h4>Nutrition and progress</h4>
-                  <ul><li>A small calorie surplus for a lean bulk</li><li>Vegetarian and non-vegetarian bulking meal examples</li><li>Adjustments for the pace of weight gain</li></ul>
-                  <p>If your priority is getting leaner, look at Fat Loss or Body Recomp.</p>
+                  <h4>Between sessions</h4>
+                  <p>Start with the lean-bulk meal examples and use your weight trend to decide when to eat more or hold steady.</p>
                 </div>
               </details>
             </div>
           </article>
         </div>
-        <p class="purchase-note">Each track is a one-time purchase you can read in My Guides. Body Recomp and Muscle Gain use the same workout plans, with different nutrition examples and progress targets. Covers are illustrations.</p>
+        <p class="purchase-note">Pay once and open your track in My Guides. Body Recomp and Muscle Gain share the same workouts. Their meals and progress targets are specific to each goal. Cover art is illustrative.</p>
         <aside class="bundle" id="bundle" aria-labelledby="bundle-title">
           <div class="bundle-copy">
             <h3 id="bundle-title">THE COMPLETE SET.</h3>
-            <p>Start with the track that fits today. Get all three in one purchase so the next one is ready when your goal changes.</p>
+            <p>Run the track that fits now. Keep Fat Loss, Body Recomp and Muscle Gain together for when your goal changes.</p>
           </div>
           <div class="bundle-order">
             <div class="bundle-price"><strong>₹1,299</strong><s aria-label="₹1,947 when bought separately">₹1,947</s></div>
@@ -343,8 +344,8 @@
         <div class="manual-runway">
           <div class="manual-intro">
             <div class="manual-copy">
-              <h2 id="manual-title">OPEN THE<br>MANUAL.</h2>
-              <p>Each track connects what you do in the gym with what you eat and what you record. Here’s how it works.</p>
+              <h2 id="manual-title">BUILD YOUR<br>WEEK.</h2>
+              <p>Put your sessions on the calendar. Eat for the same goal you’re lifting for. At the end of the week, read the log before you change the plan.</p>
               <button class="action action-outline unwrap-button" type="button" aria-controls="journal-preview" hidden>Unwrap the journal</button>
             </div>
             <figure class="journal" id="journal-preview">
@@ -362,24 +363,57 @@
                   <span class="paper-seal"><b>AP</b><span>Training journal</span></span>
                 </div>
               </div>
-              <figcaption>Workout journal illustration</figcaption>
+              <figcaption>A training log starts with the work you actually did. <span>Illustration</span></figcaption>
             </figure>
           </div>
         </div>
-        <div class="inside-grid">
-          <article>
-            <h3>Train</h3>
-            <p>Pick a split that fits your week. Each session lays out your lifts, sets, reps and rest, with technique cues for the key movements.</p>
-          </article>
-          <article>
-            <h3>Eat</h3>
-            <p>Use Indian vegetarian or non-vegetarian meal examples to see what eating for your goal looks like. Follow the calorie and protein guidance for your track.</p>
-          </article>
-          <article>
-            <h3>Track</h3>
-            <p>Record your sets and reps. Use your weekly trends to see what’s moving and when to adjust food or activity.</p>
-          </article>
-        </div>
+        <section class="week-preview" aria-labelledby="week-preview-title">
+          <h3 id="week-preview-title">A week in the Manual.</h3>
+          <div class="week-tabs" role="tablist" aria-label="Training week preview" hidden>
+            <button id="week-tab-train" type="button" role="tab" aria-controls="week-train">Train</button>
+            <button id="week-tab-eat" type="button" role="tab" aria-controls="week-eat">Eat</button>
+            <button id="week-tab-review" type="button" role="tab" aria-controls="week-review">Check in</button>
+          </div>
+          <div class="week-panels">
+            <article class="week-panel" id="week-train" aria-labelledby="week-train-title">
+              <div class="week-panel-copy">
+                <p class="week-label">Fat Loss · Four-day split</p>
+                <h4 id="week-train-title">Know your next session.</h4>
+                <p>Pick the days you can keep. Open the plan at the gym for lifts, sets, reps and rest.</p>
+              </div>
+              <dl class="week-calendar">
+                <div><dt>Mon</dt><dd>Upper A</dd></div>
+                <div><dt>Tue</dt><dd>Lower A</dd></div>
+                <div><dt>Thu</dt><dd>Upper B</dd></div>
+                <div><dt>Sat</dt><dd>Lower B</dd></div>
+              </dl>
+            </article>
+            <article class="week-panel" id="week-eat" aria-labelledby="week-eat-title">
+              <div class="week-panel-copy">
+                <p class="week-label">Nutrition · All tracks</p>
+                <h4 id="week-eat-title">Eat for the work.</h4>
+                <p>Use the calorie and protein guidance for your track. Build meals from Indian examples that suit the way you eat.</p>
+              </div>
+              <dl class="week-fields">
+                <div><dt>Set your targets</dt><dd>Calories and protein</dd></div>
+                <div><dt>Choose meal examples</dt><dd>Vegetarian or non-vegetarian</dd></div>
+                <div><dt>Check the trend</dt><dd>Adjust when the plan calls for it</dd></div>
+              </dl>
+            </article>
+            <article class="week-panel" id="week-review" aria-labelledby="week-review-title">
+              <div class="week-panel-copy">
+                <p class="week-label">Body Recomp · Weekly check-in</p>
+                <h4 id="week-review-title">Read more than the scale.</h4>
+                <p>Look at three measures together before changing the plan. Each tells you something different about your week.</p>
+              </div>
+              <dl class="week-fields">
+                <div><dt>Lifts</dt><dd>Reps and loads you logged</dd></div>
+                <div><dt>Body weight</dt><dd>Trend across weigh-ins</dd></div>
+                <div><dt>Waist</dt><dd>Change over time</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -388,7 +422,7 @@
         <div class="shell roadmap-overview">
           <div class="roadmap-intro">
             <h2 id="roadmap-title">THE 12-WEEK<br>ROADMAP.</h2>
-            <p>Learn the lifts in Foundation, progress them in Build, then compare your work in Peak. This is a preview. Your track sets the schedule and deloads.</p>
+            <p>See how one logged session becomes 12 weeks of work. This roadmap previews Foundation, Build and Peak. Follow your track for the exact sessions and deloads.</p>
           </div>
           <div class="roadmap-preview" aria-hidden="true"></div>
         </div>
@@ -403,8 +437,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>01</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Learn the lifts.</h3>
-                  <p>Use light weights while you get comfortable with the movements. Log the sets and reps you complete.</p>
+                  <h3>Get your first entry.</h3>
+                  <p>Choose a weight you can control. Write down the load and reps so the next session has a starting point.</p>
                 </div>
               </div>
             </li>
@@ -416,8 +450,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>02</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Repeat the reps.</h3>
-                  <p>Use the coaching cues from your guide and aim for the same controlled movement from set to set.</p>
+                  <h3>Make the reps repeatable.</h3>
+                  <p>Use the technique cues to set up the same way each time. Keep the movement controlled through the last rep.</p>
                 </div>
               </div>
             </li>
@@ -430,7 +464,7 @@
                 <div class="roadmap-week-number"><span>Week</span> <strong>03</strong></div>
                 <div class="roadmap-week-note">
                   <h3>Set your baseline.</h3>
-                  <p>Look back at your first three weeks. Your journal gives you a starting point for the work ahead.</p>
+                  <p>Look back at the loads and reps you could repeat. Keep that record for the final comparison.</p>
                 </div>
               </div>
             </li>
@@ -442,8 +476,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>04</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Build from the log.</h3>
-                  <p>Use your recorded sets to choose the loads for your next sessions. Follow the rep targets in your guide.</p>
+                  <h3>Plan the next set.</h3>
+                  <p>Open your log before the warm-up. Use your last set and the track’s rep target to pick a starting load.</p>
                 </div>
               </div>
             </li>
@@ -455,8 +489,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>05</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Progress one lift at a time.</h3>
-                  <p>Use the progression rules in your program when you hit the target reps with control.</p>
+                  <h3>Earn the next increase.</h3>
+                  <p>When you can hit the target reps with control, follow your track’s progression rules for the next session.</p>
                 </div>
               </div>
             </li>
@@ -468,8 +502,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>06</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Keep the sessions consistent.</h3>
-                  <p>Stick to the weekly split that fits your schedule and record the work you actually complete.</p>
+                  <h3>Keep the week repeatable.</h3>
+                  <p>Make time for the split you chose. Log the sets you actually did so your next check-in reflects the work.</p>
                 </div>
               </div>
             </li>
@@ -481,8 +515,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>07</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Read your training log.</h3>
-                  <p>Check how your reps and loads have changed across recent sessions. Bring that information into the next week.</p>
+                  <h3>Look for a trend.</h3>
+                  <p>Compare the same lifts across recent sessions. Check where you added reps or load and where progress held steady.</p>
                 </div>
               </div>
             </li>
@@ -494,8 +528,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>08</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Make room for recovery.</h3>
-                  <p>Follow the lighter sessions and deloads in your guide when they come up in your schedule.</p>
+                  <h3>Leave room to recover.</h3>
+                  <p>Follow the lighter work where it’s scheduled in your track. Log those sessions alongside the harder ones.</p>
                 </div>
               </div>
             </li>
@@ -507,8 +541,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>09</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Bring the lifts together.</h3>
-                  <p>Use the same setup and coaching cues you practised in Foundation as you work through the final phase.</p>
+                  <h3>Return to the setup.</h3>
+                  <p>Use the technique you practised in Foundation. It gives you a consistent way to judge your lifts in the final block.</p>
                 </div>
               </div>
             </li>
@@ -520,8 +554,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>10</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Keep the hard sets clean.</h3>
-                  <p>Work through the prescribed sets and reps. Use your journal to track where you can repeat your best effort.</p>
+                  <h3>Hold your form.</h3>
+                  <p>Work through the planned sets and reps. Record the loads you can move with control under effort.</p>
                 </div>
               </div>
             </li>
@@ -533,8 +567,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>11</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Compare with Week 01.</h3>
-                  <p>Review your current reps and loads against the baseline you logged at the start.</p>
+                  <h3>Open Week 01 again.</h3>
+                  <p>Put your latest session beside your first. Compare reps and loads on the lifts you recorded in both.</p>
                 </div>
               </div>
             </li>
@@ -546,8 +580,8 @@
                 </div>
                 <div class="roadmap-week-number"><span>Week</span> <strong>12</strong></div>
                 <div class="roadmap-week-note">
-                  <h3>Finish and review.</h3>
-                  <p>Record your final sessions and use the full 12-week log to see how your training changed.</p>
+                  <h3>Choose what comes next.</h3>
+                  <p>Use all 12 weeks of entries to see what changed and decide what to work on in your next block.</p>
                 </div>
               </div>
             </li>
@@ -564,7 +598,7 @@
     <section id="coaching" class="coaching" aria-labelledby="coaching-title">
       <div class="shell coaching-inner">
         <header class="coach-heading">
-          <p>One-to-one coaching</p>
+          <p>One-to-one with Aryan Pandit</p>
           <h2 id="coaching-title">Join 100 days<br>
             transformation<br>
             program</h2>
@@ -577,24 +611,24 @@
           <figcaption><b>AP</b><span>Aryan Pandit</span></figcaption>
         </figure>
         <div class="coach-copy">
-          <p>Work with Aryan one-to-one on training and nutrition that fit your goals, your schedule and the food you eat.</p>
-          <a class="action action-acid" href="https://wa.me/message/FXVMZMLJMCZ5E1" aria-label="Ask about coaching on WhatsApp">Ask about coaching</a>
+          <p>Bring the goal, the hours you have to train and the food you eat. Work with Aryan on a training and nutrition plan that fits.</p>
+          <a class="action action-acid" href="https://wa.me/message/FXVMZMLJMCZ5E1" aria-label="Talk to Aryan on WhatsApp">Talk to Aryan</a>
         </div>
       </div>
     </section>
 
     <section id="faq" class="faq paper-section" aria-labelledby="faq-title">
       <div class="shell faq-layout">
-        <h2 id="faq-title">BEFORE<br>YOU BUY.</h2>
+        <h2 id="faq-title">BEFORE<br>YOU LIFT.</h2>
         <div class="faq-list">
-          <details><summary>Can I start as a beginner?</summary><p>Yes. The Manual includes shorter gym splits and technique cues to help healthy adults learn the key lifts. Start with weights you can control and a schedule you can keep.</p></details>
+          <details><summary>What if I’m new to lifting?</summary><p>Start with the shortest split for your track. Use the technique cues to learn each lift with a weight you can control, then record your first sessions.</p></details>
           <details><summary>Are there Indian vegetarian meal options?</summary><p>Yes. Every track includes Indian vegetarian and non-vegetarian meal examples.</p></details>
           <details><summary>Which training splits are included?</summary><p>Fat Loss includes three-day full body, four-day upper/lower and six-day push/pull/legs. Body Recomp and Muscle Gain offer two-day full body, a four-day upper/lower and full-body split, and two five-day options.</p></details>
-          <details><summary>How do I choose between fat loss, body recomp and muscle gain?</summary><p>Choose Fat Loss if getting leaner is your main goal. Choose Body Recomp if you want to build muscle while working on fat loss. Choose Muscle Gain if adding size is your priority and you want a lean-bulk plan.</p></details>
+          <details><summary>Which track fits my goal?</summary><p>Choose Fat Loss to make getting leaner the priority. Choose Body Recomp to work on fat loss and muscle gain together. Choose Muscle Gain when adding size comes first. <a href="#programs">Compare the tracks</a>.</p></details>
           <details><summary>Which track should I use for a lean bulk?</summary><p>Choose Muscle Gain for progressive lifting, higher-calorie Indian meal examples and guidance on when to adjust how much you eat as your weight changes.</p></details>
           <details><summary>What does The 1% Physique Manual cost?</summary><p>Each 12-week track is a one-time purchase of ₹649. The Complete Set unlocks Fat Loss, Body Recomp and Muscle Gain for ₹1,299.</p></details>
-          <details><summary>Do I need a gym?</summary><p>The training splits use gym equipment. Check the sample week for your track before buying.</p></details>
-          <details><summary>How do I get my plan after paying?</summary><p>After Razorpay confirms payment, your complete digital training guide unlocks in <a href="/my-guides">My Guides</a>. Save a recovery code there to reopen it on another device or after clearing browser data.</p></details>
+          <details><summary>Do I need a gym?</summary><p>Yes, these splits are designed for gym equipment. <a href="#week-preview-title">See a sample week</a> before you choose.</p></details>
+          <details><summary>Where do I open my first session?</summary><p>Once Razorpay confirms payment, the complete digital plan opens in <a href="/my-guides">My Guides</a>. Choose a weekly split there. Save a recovery code to access your plan after switching devices or clearing browser data.</p></details>
           <details><summary>Is personal coaching included?</summary><p>The Manual is self-guided. You can <a href="#coaching">ask Aryan about the 100-day coaching program</a> separately if you want one-to-one support.</p></details>
           <details><summary>What is the refund policy?</summary><p>See the <a href="/refunds">cancellations and refunds policy</a> for help with duplicate payments, missing access or guide issues.</p></details>
         </div>
@@ -604,6 +638,13 @@
 
   <footer class="site-footer">
     <div class="shell">
+      <div class="footer-start">
+        <div>
+          <h2>Start with your goal.</h2>
+          <p>Choose your 12-week track from ₹649.</p>
+        </div>
+        <a class="action action-acid" href="#programs">Compare the tracks <span aria-hidden="true">↗</span></a>
+      </div>
       <div class="footer-top">
         <nav aria-label="Footer navigation">
           <a href="#programs">Training tracks</a>

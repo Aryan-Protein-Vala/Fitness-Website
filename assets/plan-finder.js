@@ -10,9 +10,9 @@
   const link = result.querySelector(".finder-link");
   const reset = finder.querySelector(".finder-reset");
   const plans = {
-    "fat-loss": ["Fat Loss", "Getting leaner comes first for you. This track keeps strength training in your week and shows you when to adjust food or activity."],
-    "body-recomp": ["Body Recomp", "You want to work on both goals. This track uses your waist, weight and lifts together so you can see progress beyond the scale."],
-    "muscle-gain": ["Muscle Gain", "Adding size comes first for you. This track pairs progressive lifting with a small calorie surplus you can adjust as your weight changes."],
+    "fat-loss": ["Fat Loss", "Keep lifting while getting leaner. Pick a three-, four- or six-day split and use your weekly check-in to decide when to adjust food or activity."],
+    "body-recomp": ["Body Recomp", "Work on both goals in one block. Start with as few as two gym days and compare your lifts, waist and weight at your weekly check-in."],
+    "muscle-gain": ["Muscle Gain", "Make adding size the priority. Pair progressive lifts with a small calorie surplus and use your weight trend to decide when to eat more."],
   };
 
   trigger.addEventListener("click", () => {
