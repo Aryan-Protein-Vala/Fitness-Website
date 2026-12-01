@@ -655,7 +655,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after {
     animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0s !important;
   }
   html:not(.motion-on) .hero-media img { transform: none; scale: 1; }
   html:not(.motion-on) .wrapping { display: none !important; }
