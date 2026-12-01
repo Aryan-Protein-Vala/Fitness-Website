@@ -91,7 +91,7 @@
 }
 .week-panel[inert] { visibility: hidden; }
 .week-panel:focus-visible { outline-offset: -5px; }
-.week-panel-copy { align-self: center; }
+.week-panel-copy { align-self: start; }
 .week-label { font-size: .775rem; font-weight: 700; color: var(--muted); }
 .week-panel h4 {
   margin: .45rem 0 .6rem;
@@ -99,7 +99,7 @@
   letter-spacing: -.018em;
 }
 .week-panel-copy > p:last-child { color: var(--muted); max-width: 36ch; }
-.week-calendar, .week-fields { align-self: center; }
+.week-calendar, .week-fields { align-self: start; }
 .week-calendar {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -189,5 +189,36 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(1.35rem, 5vw, 5rem);
   }
+}
+@media (min-width: 60rem) {
   .week-calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@supports (grid-template-rows: subgrid) {
+  .week-tabs:not([hidden]) + .week-panels {
+    grid-template-rows: repeat(4, auto);
+    row-gap: 0;
+  }
+  .week-tabs:not([hidden]) + .week-panels > .week-panel {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .week-tabs:not([hidden]) + .week-panels .week-panel-copy {
+    display: grid;
+    grid-row: 1 / 4;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+  .week-tabs:not([hidden]) + .week-panels :is(.week-calendar, .week-fields) {
+    grid-row: 4;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 44rem) {
+    .week-tabs:not([hidden]) + .week-panels { grid-template-rows: repeat(3, auto); }
+    .week-tabs:not([hidden]) + .week-panels :is(.week-calendar, .week-fields) {
+      grid-area: 1 / 2 / -1;
+      margin-top: 0;
+    }
+  }
 }
