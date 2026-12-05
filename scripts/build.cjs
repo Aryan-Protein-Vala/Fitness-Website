@@ -28,6 +28,10 @@ for (const [slug, page] of Object.entries(policies)) {
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/guides.css">
   <title>${page.title} | Aryan Pandit</title>
+  <script type="module">
+    import { inject } from 'https://cdn.jsdelivr.net/npm/@vercel/analytics@1/dist/index.js';
+    inject();
+  </script>
 </head>
 <body class="guides-page">
   <a class="skip-link" href="#main">Skip to content</a>
